@@ -1,0 +1,322 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HR SmartDesk | Dashboard</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f6fa;
+            color: #243247;
+        }
+
+        .sidebar {
+            width: 250px;
+            height: 100vh;
+            background: #17365d;
+            color: white;
+            position: fixed;
+            padding: 25px 18px;
+            overflow-y: auto;
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: bold;
+            margin-bottom: 40px;
+        }
+
+        .menu a {
+            display: block;
+            color: #dce6f2;
+            text-decoration: none;
+            padding: 14px;
+            margin-bottom: 8px;
+            border-radius: 7px;
+        }
+
+        .menu a:hover,
+        .menu a.active {
+            background: #315985;
+            color: white;
+        }
+
+        .main {
+            margin-left: 250px;
+            padding: 30px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 35px;
+        }
+
+        .topbar h2 {
+            color: #17365d;
+        }
+
+        .admin {
+            background: white;
+            padding: 12px 18px;
+            border-radius: 8px;
+        }
+
+        .welcome {
+            margin-bottom: 25px;
+        }
+
+        .welcome h1 {
+            font-size: 27px;
+            margin-bottom: 8px;
+        }
+
+        .welcome p {
+            color: #718096;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 24px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+        }
+
+        .card h3 {
+            color: #718096;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .card h1 {
+            color: #17365d;
+            font-size: 30px;
+        }
+
+        .chart-card {
+            margin-top: 25px;
+        }
+
+        .chart-card h2 {
+            color: #17365d;
+            font-size: 20px;
+            margin-bottom: 20px;
+        }
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            height: 320px;
+        }
+
+        .section {
+            margin-top: 35px;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+        }
+
+        .section h2 {
+            margin-bottom: 15px;
+            color: #17365d;
+        }
+
+        .section p {
+            color: #718096;
+            margin-bottom: 8px;
+        }
+
+        @media (max-width: 900px) {
+            .cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .sidebar {
+                width: 180px;
+                padding: 20px 10px;
+            }
+
+            .main {
+                margin-left: 180px;
+                padding: 15px;
+            }
+
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            .chart-container {
+                height: 250px;
+            }
+
+            .topbar h2 {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+
+        <div class="logo">HR SmartDesk</div>
+
+        <div class="menu">
+            <a href="/" class="active">Dashboard</a>
+            <a href="/employees">Employee Management</a>
+            <a href="/onboarding">Onboarding</a>
+            <a href="/documents">Documents</a>
+            <a href="/requests">Employee Requests</a>
+            <a href="{{ url_for('resignation') }}">Resignation</a>
+            <a href="/hr_resignations">HR Resignation</a>
+            <a href="/exit_checklist">Exit Checklist</a>
+            <a href="/reports">Reports</a>
+            <a href="/settings">Settings</a>
+        </div>
+
+    </div>
+
+    <!-- Main Dashboard -->
+    <div class="main">
+
+        <div class="topbar">
+            <h2>Dashboard</h2>
+            <div class="admin">HR Admin</div>
+        </div>
+
+        <div class="welcome">
+            <h1>Welcome to HR SmartDesk!</h1>
+            <p>Manage your employee lifecycle in one place.</p>
+        </div>
+
+        <!-- Dashboard Cards -->
+        <div class="cards">
+
+            <div class="card">
+                <h3>Total Employees</h3>
+                <h1>{{ total_employees }}</h1>
+            </div>
+
+            <div class="card">
+                <h3>Active Employees</h3>
+                <h1>{{ active_employees }}</h1>
+            </div>
+
+            <div class="card">
+                <h3>New Joinings This Month</h3>
+                <h1>{{ new_joinings }}</h1>
+            </div>
+
+            <div class="card">
+                <h3>Pending Requests</h3>
+                <h1>{{ pending_requests }}</h1>
+            </div>
+
+            <div class="card">
+                <h3>Pending Documents</h3>
+                <h1>{{ pending_documents }}</h1>
+            </div>
+
+            <div class="card">
+                <h3>Exit In Progress</h3>
+                <h1>{{ exits_in_progress }}</h1>
+            </div>
+
+        </div>
+
+        <!-- Department-wise Employee Chart -->
+        <div class="card chart-card">
+
+            <h2>Department-wise Employee Distribution</h2>
+
+            <div class="chart-container">
+                <canvas id="departmentChart"></canvas>
+            </div>
+
+        </div>
+
+        <!-- Quick Overview -->
+        <div class="section">
+            <h2>Quick Overview</h2>
+            <p>Welcome to your Employee Lifecycle Automation System.</p>
+            <p>Manage onboarding, employee documents, requests and exit processes.</p>
+        </div>
+
+    </div>
+
+    <!-- Chart.js Library -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Department Chart Script -->
+    <script>
+        const departmentData = {{ department_data | tojson }};
+
+        const labels = departmentData.map(item => item.department);
+        const totals = departmentData.map(item => item.total);
+
+        const ctx = document.getElementById('departmentChart');
+
+        if (ctx && departmentData.length > 0) {
+
+            new Chart(ctx, {
+                type: 'bar',
+
+                data: {
+                    labels: labels,
+
+                    datasets: [{
+                        label: 'Number of Employees',
+                        data: totals,
+                        backgroundColor: '#4e73df',
+                        borderRadius: 6
+                    }]
+                },
+
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+
+                    plugins: {
+                        legend: {
+                            display: true
+                        }
+                    },
+
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                stepSize: 1
+                            }
+                        }
+                    }
+                }
+            });
+
+        } else {
+            console.log("No department data available.");
+        }
+    </script>
+
+</body>
+</html>

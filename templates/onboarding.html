@@ -1,0 +1,179 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Onboarding - HR SmartDesk</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6fa;
+            color: #263248;
+        }
+
+        .header {
+            background: #172b4d;
+            color: white;
+            padding: 20px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .container {
+            padding: 30px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+        }
+
+        h2 {
+            margin-top: 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            padding: 14px;
+            text-align: left;
+            border-bottom: 1px solid #e5e9f0;
+        }
+
+        th {
+            background: #eef2f8;
+        }
+
+        .status {
+            color: #d97706;
+            font-weight: bold;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 30px;
+            color: #777;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="header">
+        <h2>HR SmartDesk</h2>
+        <a href="/">← Back to Dashboard</a>
+    </div>
+
+    <div class="container">
+
+        <div class="card">
+
+<div style="background:white; padding:25px; border-radius:10px; margin-bottom:25px; box-shadow:0 3px 12px rgba(0,0,0,0.06);">
+
+    <h2>Add Employee to Onboarding</h2>
+
+    <form method="POST" action="/onboarding">
+
+        <label>Select Employee</label><br><br>
+
+        <select name="employee_id" required
+                style="width:100%; padding:12px; margin-bottom:18px;">
+
+            <option value="">-- Select Employee --</option>
+
+            {% for emp in employee_options %}
+            <option value="{{ emp.EmployeeID }}">
+                {{ emp.EmployeeCode }} - {{ emp.FirstName }} {{ emp.LastName or '' }}
+            </option>
+            {% endfor %}
+
+        </select>
+
+        <label>Joining Date</label><br><br>
+
+        <input type="date" name="joining_date" required
+               style="width:100%; padding:12px; margin-bottom:18px;">
+
+        <label>Onboarding Status</label><br><br>
+
+        <select name="onboarding_status" required
+                style="width:100%; padding:12px; margin-bottom:18px;">
+            <option value="Pending">Pending</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Completed">Completed</option>
+        </select>
+
+        <label>Document Status</label><br><br>
+
+        <select name="document_status" required
+                style="width:100%; padding:12px; margin-bottom:18px;">
+            <option value="Pending">Pending</option>
+            <option value="Submitted">Submitted</option>
+            <option value="Verified">Verified</option>
+        </select>
+
+        <button type="submit"
+                style="background:#172b4d; color:white; padding:12px 25px; border:none; border-radius:5px; cursor:pointer;">
+            Add to Onboarding
+        </button>
+
+    </form>
+
+</div>
+
+
+            <h2>Employee Onboarding</h2>
+            <p>Manage new employee onboarding and document status.</p>
+
+            <table>
+                <tr>
+                    <th>Employee Code</th>
+                    <th>Employee Name</th>
+                    <th>Joining Date</th>
+                    <th>Onboarding Status</th>
+                    <th>Document Status</th>
+                </tr>
+
+                {% for item in onboarding_list %}
+                <tr>
+                    <td>{{ item.EmployeeCode }}</td>
+                    <td>{{ item.FirstName }} {{ item.LastName or '' }}</td>
+                    <td>{{ item.JoiningDate }}</td>
+                    <td class="status">{{ item.OnboardingStatus }}</td>
+                    <td class="status">{{ item.DocumentStatus }}</td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="5" class="empty">
+                        No onboarding records found.
+                    </td>
+                </tr>
+                {% endfor %}
+
+            </table>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

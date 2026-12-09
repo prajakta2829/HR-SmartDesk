@@ -1,0 +1,102 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resignation Request | HR SmartDesk</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6fb;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+        }
+
+        h2 {
+            color: #172554;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-top: 16px;
+            font-weight: bold;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 11px;
+            margin-top: 7px;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+
+        textarea {
+            height: 100px;
+            resize: vertical;
+        }
+
+        button {
+            margin-top: 22px;
+            padding: 12px 22px;
+            background: #1e3a8a;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #172554;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+
+        <h2>Submit Resignation Request</h2>
+
+        <form method="POST" action="/submit_resignation">
+
+            <label>Select Employee</label>
+            <select name="employee_id" required>
+                <option value="">Select Employee</option>
+
+                {% for employee in employees %}
+                <option value="{{ employee[0] }}">
+                    {{ employee[1] }} - {{ employee[2] }} {{ employee[3] }}
+                </option>
+                {% endfor %}
+
+            </select>
+
+            <label>Proposed Last Working Day</label>
+            <input type="date"
+                   name="last_working_day"
+                   required>
+
+            <label>Reason for Resignation</label>
+            <textarea name="reason"
+                      placeholder="Enter your resignation reason"
+                      required></textarea>
+
+            <button type="submit">Submit Resignation</button>
+
+        </form>
+
+    </div>
+</body>
+</html>

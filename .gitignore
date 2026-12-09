@@ -1,0 +1,9 @@
+venv/
+__pycache__/
+*.pyc
+.env
+.vscode/
+logs/
+storage/uploads/
+storage/employee_documents/
+storage/generated_letters/

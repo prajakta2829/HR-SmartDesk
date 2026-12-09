@@ -1,0 +1,155 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>HR SmartDesk | Reports</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6fa;
+            padding: 30px;
+            color: #17365d;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 25px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .card, .section {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+        }
+
+        .card h3 {
+            color: #718096;
+            font-size: 15px;
+        }
+
+        .card h1 {
+            margin-top: 12px;
+            font-size: 30px;
+        }
+
+        .section {
+            margin-top: 25px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th, td {
+            padding: 13px;
+            border-bottom: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background: #17365d;
+            color: white;
+        }
+
+        a {
+            color: #315985;
+            text-decoration: none;
+        }
+
+        @media(max-width: 700px) {
+            .cards {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .export-btn {
+    display: inline-block;
+    background: #198754;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.export-btn:hover {
+    background: #146c43;
+}
+    </style>
+</head>
+
+<body>
+
+    <div class="header">
+        <h1>HR Reports</h1>
+        <a href="/">← Back to Dashboard</a>
+        <br>
+        <a href="/export_employees" class="export-btn">
+           Export to Excel
+        </a>
+        <br><br>
+       <a href="/export_employee_master" class="export-btn">
+          Download Employee Master
+       </a>
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Total Employees</h3>
+            <h1>{{ total_employees }}</h1>
+        </div>
+
+        <div class="card">
+            <h3>Pending Documents</h3>
+            <h1>{{ pending_documents }}</h1>
+        </div>
+
+        <div class="card">
+            <h3>Pending Requests</h3>
+            <h1>{{ pending_requests }}</h1>
+        </div>
+
+        <div class="card">
+            <h3>Pending Resignations</h3>
+            <h1>{{ pending_resignations }}</h1>
+        </div>
+
+    </div>
+
+    <div class="section">
+        <h2>Department-wise Employee Report</h2>
+
+        <table>
+            <tr>
+                <th>Department</th>
+                <th>Total Employees</th>
+            </tr>
+
+            {% for department in department_data %}
+            <tr>
+                <td>{{ department[0] or 'Not Assigned' }}</td>
+                <td>{{ department[1] }}</td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="2">No department records found.</td>
+            </tr>
+            {% endfor %}
+
+        </table>
+    </div>
+
+</body>
+</html>

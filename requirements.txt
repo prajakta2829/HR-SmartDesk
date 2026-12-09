@@ -1,0 +1,10 @@
+Flask
+Flask-Login
+Flask-WTF
+pyodbc
+python-dotenv
+python-docx
+reportlab
+pandas
+openpyxl
+gunicorn

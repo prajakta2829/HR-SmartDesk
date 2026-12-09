@@ -1,0 +1,158 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Document Management - HR SmartDesk</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6fb;
+            margin: 0;
+            padding: 30px;
+        }
+
+        h1 {
+            color: #172554;
+        }
+
+        .container {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+        }
+
+        input, select, button {
+            padding: 10px;
+            margin: 8px 0;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        button {
+            background: #1e40af;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background: #172554;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Document Management</h1>
+
+    <div class="container">
+        <h2>Upload Employee Document</h2>
+
+        <form method="POST" action="/documents"
+              enctype="multipart/form-data">
+
+            <label>Select Employee</label>
+
+            <select name="employee_id" required>
+                <option value="">Select Employee</option>
+
+                {% for emp in employee_options %}
+                <option value="{{ emp.EmployeeID }}">
+                    {{ emp.EmployeeCode }} - {{ emp.FirstName }} {{ emp.LastName }}
+                </option>
+                {% endfor %}
+            </select>
+
+            <label>Document Type</label>
+
+            <select name="document_name" required>
+                <option value="">Select Document</option>
+                <option value="Aadhaar Card">Aadhaar Card</option>
+                <option value="PAN Card">PAN Card</option>
+                <option value="Resume">Resume</option>
+                <option value="Education Certificate">Education Certificate</option>
+                <option value="Experience Letter">Experience Letter</option>
+                <option value="Other">Other</option>
+            </select>
+
+            <label>Choose Document File</label>
+
+            <input type="file"
+                   name="document_file"
+                   accept=".pdf,.jpg,.jpeg,.png,.docx"
+                   required>
+
+            <button type="submit">Upload Document</button>
+
+        </form>
+    </div>
+
+    <div class="container">
+        <h2>Uploaded Documents</h2>
+
+        <table>
+            <tr>
+                <th>Employee ID</th>
+                <th>Employee Name</th>
+                <th>Document</th>
+                <th>Upload Date</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+
+            {% for doc in document_list %}
+            <tr>
+                <td>{{ doc.EmployeeCode }}</td>
+                <td>{{ doc.FirstName }} {{ doc.LastName }}</td>
+                <td>{{ doc.DocumentName }}</td>
+                <td>{{ doc.UploadDate }}</td>
+                <td>{{ doc.VerificationStatus }}</td>
+                <td>
+    {% if doc.VerificationStatus == "Pending" %}
+
+    <form method="POST"
+          action="/verify_document/{{ doc.DocumentID }}/Verified"
+          style="display:inline;">
+        <button type="submit">Verify</button>
+    </form>
+
+    <form method="POST"
+          action="/verify_document/{{ doc.DocumentID }}/Rejected"
+          style="display:inline;">
+        <button type="submit">Reject</button>
+    </form>
+
+    {% else %}
+        No Action
+    {% endif %}
+</td>
+            </tr>
+
+            {% else %}
+            <tr>
+                <td colspan="6">No documents uploaded yet.</td>
+            </tr>
+            {% endfor %}
+
+        </table>
+    </div>
+
+    <p><a href="/">Back to Dashboard</a></p>
+
+</body>
+</html>

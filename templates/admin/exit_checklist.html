@@ -1,0 +1,64 @@
+
+<tbody>
+{% for item in exit_records %}
+
+    <form id="exitForm{{ item[0] }}"
+          method="POST"
+          action="/update_exit_checklist/{{ item[0] }}">
+    </form>
+
+    <tr>
+        <td>{{ item[2] }} - {{ item[3] }} {{ item[4] }}</td>
+
+        <td>{{ item[5] }}</td>
+
+        <td>
+            <select name="exit_statuses" form="exitForm{{ item[0] }}">
+                <option value="Pending" {% if item[6] == 'Pending' %}selected{% endif %}>Pending</option>
+                <option value="Completed" {% if item[6] == 'Completed' %}selected{% endif %}>Completed</option>
+            </select>
+        </td>
+
+        <td>
+            <select name="exit_statuses" form="exitForm{{ item[0] }}">
+                <option value="Pending" {% if item[7] == 'Pending' %}selected{% endif %}>Pending</option>
+                <option value="Completed" {% if item[7] == 'Completed' %}selected{% endif %}>Completed</option>
+            </select>
+        </td>
+
+        <td>
+            <select name="exit_statuses" form="exitForm{{ item[0] }}">
+                <option value="Pending" {% if item[8] == 'Pending' %}selected{% endif %}>Pending</option>
+                <option value="Completed" {% if item[8] == 'Completed' %}selected{% endif %}>Completed</option>
+            </select>
+        </td>
+
+        <td>
+            <select name="exit_statuses" form="exitForm{{ item[0] }}">
+                <option value="Pending" {% if item[9] == 'Pending' %}selected{% endif %}>Pending</option>
+                <option value="Completed" {% if item[9] == 'Completed' %}selected{% endif %}>Completed</option>
+            </select>
+        </td>
+
+        <td>
+            <select name="exit_statuses" form="exitForm{{ item[0] }}">
+                <option value="Pending" {% if item[10] == 'Pending' %}selected{% endif %}>Pending</option>
+                <option value="Completed" {% if item[10] == 'Completed' %}selected{% endif %}>Completed</option>
+            </select>
+        </td>
+
+        <td>{{ item[11] }}</td>
+
+        <td>
+            <button type="submit" form="exitForm{{ item[0] }}">
+                Save Checklist
+            </button>
+        </td>
+    </tr>
+
+{% else %}
+    <tr>
+        <td colspan="9">No approved resignation records found.</td>
+    </tr>
+{% endfor %}
+</tbody>

@@ -1,0 +1,149 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee Requests - HR SmartDesk</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6fb;
+            padding: 30px;
+        }
+
+        h1 {
+            color: #172554;
+        }
+
+        .container {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+        }
+
+        input, select, button {
+            width: 100%;
+            padding: 11px;
+            margin: 10px 0;
+            box-sizing: border-box;
+        }
+
+        button {
+            background: #1e40af;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background: #172554;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Employee Self-Service Requests</h1>
+
+    <div class="container">
+        <h2>Create New Request</h2>
+
+        <form method="POST" action="/requests">
+
+            <label>Select Employee</label>
+
+            <select name="employee_id" required>
+                <option value="">Select Employee</option>
+
+                {% for emp in employee_options %}
+                <option value="{{ emp.EmployeeID }}">
+                    {{ emp.EmployeeCode }} - {{ emp.FirstName }} {{ emp.LastName }}
+                </option>
+                {% endfor %}
+            </select>
+
+            <label>Request Type</label>
+
+            <select name="request_type" required>
+                <option value="">Select Request</option>
+                <option value="Salary Slip">Salary Slip</option>
+                <option value="Experience Letter">Experience Letter</option>
+                <option value="Appointment Letter">Appointment Letter</option>
+                <option value="Employment Verification">Employment Verification</option>
+                <option value="Relieving Letter">Relieving Letter</option>
+            </select>
+
+            <button type="submit">Submit Request</button>
+
+        </form>
+    </div>
+
+    <div class="container">
+        <h2>Request History</h2>
+
+        <table>
+            <tr>
+                <th>Employee ID</th>
+                <th>Employee Name</th>
+                <th>Request Type</th>
+                <th>Request Date</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+
+            {% for req in request_list %}
+            <tr>
+                <td>{{ req.EmployeeCode }}</td>
+                <td>{{ req.FirstName }} {{ req.LastName }}</td>
+                <td>{{ req.RequestType }}</td>
+                <td>{{ req.RequestDate }}</td>
+                <td>{{ req.RequestStatus }}</td>
+
+                <td>
+    {% if req.RequestStatus == "Pending" %}
+
+    <form method="POST"
+          action="/process_request/{{ req.RequestID }}/Approved">
+          <input type="text" name="hr_remarks" placeholder="Enter HR remarks">
+        <button type="submit">Approve</button>
+    </form>
+
+    <form method="POST"
+          action="/process_request/{{ req.RequestID }}/Rejected">
+          <input type="text" name="hr_remarks" placeholder="Enter HR remarks">
+        <button type="submit">Reject</button>
+    </form>
+
+    {% else %}
+        No Action
+    {% endif %}
+</td>
+            </tr>
+
+            {% else %}
+            <tr>
+               <td colspan="6">No requests found.</td>
+            </tr>
+            {% endfor %}
+
+        </table>
+    </div>
+
+    <p><a href="/">Back to Dashboard</a></p>
+
+</body>
+</html>

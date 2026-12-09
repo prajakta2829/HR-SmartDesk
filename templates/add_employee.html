@@ -1,0 +1,151 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Employee | HR SmartDesk</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6fb;
+            color: #26344a;
+        }
+
+        .header {
+            background: #172b4d;
+            color: white;
+            padding: 20px 30px;
+        }
+
+        .header a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 30px auto;
+            padding: 25px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 12px #00000010;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 7px;
+            font-weight: bold;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #ccd3df;
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+
+        button {
+            margin-top: 25px;
+            padding: 12px 25px;
+            background: #172b4d;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #284c7e;
+        }
+
+        @media(max-width: 600px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="header">
+        <h2>HR SmartDesk</h2>
+        <a href="/employees">← Back to Employees</a>
+    </div>
+
+    <div class="container">
+
+        <h1>Add New Employee</h1>
+        <p>Enter employee information below.</p>
+
+        <form method="POST" action="/add_employee">
+
+            <div class="form-grid">
+
+                <div>
+                    <label>Employee Code</label>
+                    <input type="text" name="employee_code" required>
+                </div>
+
+                <div>
+                    <label>First Name</label>
+                    <input type="text" name="first_name" required>
+                </div>
+
+                <div>
+                    <label>Last Name</label>
+                    <input type="text" name="last_name">
+                </div>
+
+                <div>
+                    <label>Email</label>
+                    <input type="email" name="email" required>
+                </div>
+
+                <div>
+                    <label>Phone</label>
+                    <input type="tel" name="phone">
+                </div>
+
+                <div>
+                    <label>Department</label>
+                    <select name="department" required>
+                        <option value="">Select Department</option>
+                        <option>IT</option>
+                        <option>HR</option>
+                        <option>Finance</option>
+                        <option>Sales</option>
+                        <option>Marketing</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label>Designation</label>
+                    <input type="text" name="designation" required>
+                </div>
+
+                <div>
+                    <label>Joining Date</label>
+                    <input type="date" name="joining_date" required>
+                </div>
+
+            </div>
+
+            <button type="submit">Save Employee</button>
+
+        </form>
+
+    </div>
+
+</body>
+</html>
